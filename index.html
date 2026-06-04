@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Seguridad Privada</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="encabezado">
+        <div>
+            <p class="etiqueta">Panel operativo</p>
+            <h1>Sistema de Gestión de Seguridad Privada</h1>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <section class="dashboard" aria-label="Dashboard de resumen">
+            <article class="tarjeta-resumen">
+                <span id="totalVigiladores">0</span>
+                <p>Vigiladores</p>
+            </article>
+            <article class="tarjeta-resumen">
+                <span id="totalObjetivos">0</span>
+                <p>Objetivos</p>
+            </article>
+            <article class="tarjeta-resumen">
+                <span id="totalAsignaciones">0</span>
+                <p>Asignaciones</p>
+            </article>
+            <article class="tarjeta-resumen">
+                <span id="totalIncidentes">0</span>
+                <p>Incidentes</p>
+            </article>
+            <article class="tarjeta-resumen alerta">
+                <span id="totalIncidentesAltos">0</span>
+                <p>Prioridad alta</p>
+            </article>
+        </section>
+
+        <section class="grilla-principal">
+            <article class="panel">
+                <div class="panel-titulo">
+                    <h2>Asignación de servicios</h2>
+                    <p>Vinculá un vigilador con un objetivo activo.</p>
+                </div>
+
+                <form id="formAsignacion" class="formulario">
+                    <label for="selectVigilador">Vigilador</label>
+                    <select id="selectVigilador" required>
+                        <option value="">Seleccione un vigilador</option>
+                    </select>
+
+                    <label for="selectObjetivo">Objetivo</label>
+                    <select id="selectObjetivo" required>
+                        <option value="">Seleccione un objetivo</option>
+                    </select>
+
+                    <button type="submit">Asignar servicio</button>
+                </form>
+            </article>
+
+            <article class="panel">
+                <div class="panel-titulo">
+                    <h2>Registro de incidentes</h2>
+                    <p>Guardá novedades operativas por prioridad.</p>
+                </div>
+
+                <form id="formIncidente" class="formulario">
+                    <label for="descripcionIncidente">Descripción</label>
+                    <textarea id="descripcionIncidente" rows="4" placeholder="Ej: Portón principal sin cierre automático" required></textarea>
+
+                    <label for="prioridadIncidente">Prioridad</label>
+                    <select id="prioridadIncidente" required>
+                        <option value="">Seleccione una prioridad</option>
+                        <option value="Alta">Alta</option>
+                        <option value="Media">Media</option>
+                        <option value="Baja">Baja</option>
+                    </select>
+
+                    <button type="submit">Registrar incidente</button>
+                </form>
+            </article>
+        </section>
+
+        <section class="grilla-principal">
+            <article class="panel">
+                <div class="panel-titulo">
+                    <h2>Servicios asignados</h2>
+                    <p>Buscá por nombre del vigilador.</p>
+                </div>
+
+                <input type="search" id="buscadorAsignaciones" class="control" placeholder="Buscar vigilador...">
+                <div id="listaAsignaciones" class="lista"></div>
+            </article>
+
+            <article class="panel">
+                <div class="panel-titulo">
+                    <h2>Historial de incidentes</h2>
+                    <p>Filtrá el historial por prioridad.</p>
+                </div>
+
+                <select id="filtroPrioridad" class="control">
+                    <option value="Todas">Todas las prioridades</option>
+                    <option value="Alta">Alta</option>
+                    <option value="Media">Media</option>
+                    <option value="Baja">Baja</option>
+                </select>
+                <div id="listaIncidentes" class="lista"></div>
+            </article>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

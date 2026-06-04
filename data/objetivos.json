@@ -1,0 +1,22 @@
+[
+    {
+        "id": 1,
+        "nombre": "Barrio Privado Los Olivos"
+    },
+    {
+        "id": 2,
+        "nombre": "Bodega Mendoza"
+    },
+    {
+        "id": 3,
+        "nombre": "Centro Comercial San Martín"
+    },
+    {
+        "id": 4,
+        "nombre": "Edificio Corporativo Norte"
+    },
+    {
+        "id": 5,
+        "nombre": "Planta Logística Central"
+    }
+]
